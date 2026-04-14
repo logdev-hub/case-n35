@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estudo de Caso Aprofundado - Organização do Estoque</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body{
+      background: linear-gradient(180deg,#f5f9ff 0%, #eef5fb 100%);
+      font-family: Arial, Helvetica, sans-serif;
+      color:#1f2d3d;
+    }
+    .hero{
+      background: linear-gradient(135deg,#0d6efd,#4dabf7);
+      color:#fff;
+      border-radius:24px;
+      padding:32px;
+      box-shadow:0 12px 30px rgba(13,110,253,.18);
+    }
+    .card-aula{
+      background:#fff;
+      border:none;
+      border-radius:22px;
+      box-shadow:0 8px 24px rgba(20,40,80,.08);
+    }
+    .badge-aula{
+      display:inline-block;
+      background:#e8f1ff;
+      color:#0d4ea6;
+      padding:7px 14px;
+      border-radius:999px;
+      font-weight:700;
+      margin:4px 6px 0 0;
+      font-size:.9rem;
+    }
+    .bloco-etapa{
+      border-left:6px solid #0d6efd;
+      padding-left:14px;
+      margin-bottom:18px;
+    }
+    .formula{
+      background:#f8f9fa;
+      border:1px dashed #9cb8e8;
+      border-radius:14px;
+      padding:12px;
+      font-weight:700;
+    }
+    .caixa-ok{
+      background:#eaf7ee;
+      border-left:6px solid #198754;
+      border-radius:14px;
+      padding:14px;
+    }
+    .caixa-alerta{
+      background:#fff8e6;
+      border-left:6px solid #ffc107;
+      border-radius:14px;
+      padding:14px;
+    }
+    .caixa-info{
+      background:#eef6ff;
+      border-left:6px solid #0d6efd;
+      border-radius:14px;
+      padding:14px;
+    }
+    h1,h2,h3,h4,h5{
+      color:#133b75;
+    }
+    .table thead th{
+      background:#dcecff;
+    }
+    .pill{
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:999px;
+      background:#eef4ff;
+      color:#164c9a;
+      font-weight:700;
+      margin:4px 6px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-4 py-lg-5">
+
+    <section class="hero mb-4">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+        <div>
+          <h1 class="display-6 fw-bold mb-3">Estudo de caso aprofundado - organização do estoque</h1>
+          <p class="lead mb-2">
+            Material completo com levantamento do problema, diagnóstico, cálculos, construção da solução e interpretação final.
+          </p>
+          <div>
+            <span class="badge-aula">Estudo de caso completo</span>
+            <span class="badge-aula">Levantamento detalhado</span>
+            <span class="badge-aula">Cálculos passo a passo</span>
+            <span class="badge-aula">Interpretação final</span>
+          </div>
+        </div>
+        <div class="bg-white text-primary rounded-4 p-3 p-lg-4 shadow-sm text-center">
+          <div class="fw-bold fs-5">Foco</div>
+          <div>Diagnosticar</div>
+          <div>dimensionar</div>
+          <div>reestruturar</div>
+          <div>sustentar a melhoria</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Ligacao com o exercicio</h2>
+      <p>
+        Esta pagina funciona como estudo de caso-base. Depois de compreender o levantamento do problema,
+        os calculos e a construcao da solucao, avance para a atividade aplicada com novos dados.
+      </p>
+      <div class="caixa-info">
+        O exercicio segue a mesma logica de analise: curva ABC, ocupacao do picking, uso do espaco,
+        dimensionamento da quarentena, validacao da proposta, ganho de leiaute e conclusao final.
+      </div>
+      <p class="mt-3 mb-0">
+        <a href="exercicio.html" class="btn btn-primary fw-bold">Abrir exercicio.html</a>
+      </p>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Situação de aprendizagem</h2>
+      <p>
+        A empresa <strong>Atlas Distribuição</strong> opera um centro de distribuição com itens de utilidades domésticas,
+        higiene e pequenos eletros. Nos últimos meses, a supervisão percebeu aumento de atrasos na separação,
+        retrabalho por endereço incorreto e saturação em alguns corredores.
+      </p>
+      <p>
+        A diretoria solicitou um estudo completo para responder a cinco perguntas:
+      </p>
+      <div class="caixa-info">
+        - O problema é falta de espaço ou má organização do espaço existente?<br>
+        - Os produtos de alto giro estão realmente nas melhores localizações?<br>
+        - O endereçamento atual ajuda ou atrapalha a operação?<br>
+        - As instalações usadas hoje são adequadas para cada tipo de item?<br>
+        - Que ganhos podem ser esperados com um novo leiaute?
+      </div>
+      <p class="mt-3 mb-0">
+        O objetivo deste estudo é sair do sintoma operacional e chegar a uma solução tecnicamente justificada.
+      </p>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Levantamento inicial do problema</h2>
+      <p>
+        Antes de propor qualquer mudança, a equipe realizou observação em campo, extração de dados do sistema,
+        contagem física amostral e entrevistas com operadores, conferentes e líderes de turno.
+      </p>
+
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <thead>
+            <tr>
+              <th>Indicador levantado</th>
+              <th>Valor encontrado</th>
+              <th>Leitura inicial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SKUs ativos</td>
+              <td>980</td>
+              <td>Mix alto para uma operação com picking manual intenso</td>
+            </tr>
+            <tr>
+              <td>Picks por mês</td>
+              <td>22.000</td>
+              <td>Fluxo suficiente para exigir slotting periódico</td>
+            </tr>
+            <tr>
+              <td>Erros de separação por mês</td>
+              <td>34</td>
+              <td>Indício de falha de endereço e localização</td>
+            </tr>
+            <tr>
+              <td>Posições de picking disponíveis</td>
+              <td>168</td>
+              <td>Capacidade aparentemente limitada para o giro atual</td>
+            </tr>
+            <tr>
+              <td>Posições de picking ocupadas</td>
+              <td>158</td>
+              <td>Zona quase saturada</td>
+            </tr>
+            <tr>
+              <td>Área de quarentena existente</td>
+              <td>30 m2</td>
+              <td>Área pequena para devoluções e bloqueios</td>
+            </tr>
+            <tr>
+              <td>Reserva atual</td>
+              <td>360 m2</td>
+              <td>Espaço amplo, mas mal aproveitado</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="caixa-alerta">
+        <strong>Sintomas observados no piso:</strong>
+        itens A longe da expedição, ruas com cruzamento de empilhadeira e operador de picking,
+        endereços escritos com padrões diferentes, produtos bloqueados ocupando endereços vendáveis
+        e reposição feita sem critério fixo.
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Etapa 1 - Entender o perfil dos itens pela curva ABC</h2>
+      <p>
+        O primeiro passo foi verificar se os itens mais acessados estavam nas melhores posições.
+        Para isso, a equipe levantou o volume mensal de picks por classe.
+      </p>
+
+      <div class="caixa-info">
+        Dados de picking por classe:<br>
+        - Classe A: 15.400 picks/mês<br>
+        - Classe B: 4.840 picks/mês<br>
+        - Classe C: 1.760 picks/mês<br>
+        - Total: 22.000 picks/mês
+      </div>
+
+      <h4 class="fw-bold mt-4">Cálculo da participação de cada classe</h4>
+      <div class="formula mb-2">Classe A = 15.400 / 22.000 x 100 = 70%</div>
+      <div class="formula mb-2">Classe B = 4.840 / 22.000 x 100 = 22%</div>
+      <div class="formula mb-3">Classe C = 1.760 / 22.000 x 100 = 8%</div>
+
+      <div class="caixa-ok">
+        <strong>Interpretação parcial:</strong> 70% de toda a atividade de separação está concentrada na classe A.
+        Isso significa que qualquer erro de localização desses itens tem impacto desproporcional sobre a produtividade.
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Etapa 2 - Medir a saturação da área de picking</h2>
+      <p>
+        Depois de entender o giro, a equipe verificou se a zona de picking estava operando com folga adequada.
+      </p>
+
+      <h4 class="fw-bold">Cálculo da taxa de ocupação atual</h4>
+      <div class="formula mb-2">Taxa de ocupação = posições ocupadas / posições disponíveis x 100</div>
+      <div class="formula mb-3">Taxa de ocupação = 158 / 168 x 100 = 94,05%</div>
+
+      <div class="caixa-alerta">
+        <strong>Leitura técnica:</strong> a faixa de 94,05% é crítica para uma área de picking manual.
+        Com pouca folga, aumentam os bloqueios, as improvisações de endereço e a chance de reposição atrapalhar a separação.
+      </div>
+
+      <p class="mt-3 mb-0">
+        A equipe estabeleceu como alvo trabalhar próximo de <strong>80%</strong>, preservando capacidade para sazonalidade,
+        reposição e mudanças de mix.
+      </p>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Etapa 3 - Verificar se o problema era falta de área ou uso ruim da área</h2>
+      <p>
+        Um erro comum em armazéns é concluir rapidamente que o galpão está pequeno.
+        Por isso, antes de propor ampliação física, a equipe conferiu a distribuição real dos espaços.
+      </p>
+
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <thead>
+            <tr>
+              <th>Zona atual</th>
+              <th>Área</th>
+              <th>Observação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Recebimento</td>
+              <td>90 m2</td>
+              <td>Fluxo compatível com a demanda</td>
+            </tr>
+            <tr>
+              <td>Expedição</td>
+              <td>110 m2</td>
+              <td>Sem gargalo grave</td>
+            </tr>
+            <tr>
+              <td>Picking</td>
+              <td>120 m2</td>
+              <td>Zona apertada e mal distribuída</td>
+            </tr>
+            <tr>
+              <td>Reserva</td>
+              <td>360 m2</td>
+              <td>Área ampla, com baixa densidade</td>
+            </tr>
+            <tr>
+              <td>Quarentena</td>
+              <td>30 m2</td>
+              <td>Insuficiente para o volume médio bloqueado</td>
+            </tr>
+            <tr>
+              <td>Circulação e apoio</td>
+              <td>130 m2</td>
+              <td>Área mantida por segurança e fluxo</td>
+            </tr>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td><strong>840 m2</strong></td>
+              <td><strong>Galpão suficiente, mas desequilibrado</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="caixa-info">
+        A investigação mostrou que o problema principal não era a metragem total do galpão.
+        O problema era a combinação entre picking superlotado, reserva superdimensionada para o uso atual
+        e quarentena pequena demais.
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Etapa 4 - Dimensionar corretamente a quarentena</h2>
+      <p>
+        Parte do congestionamento ocorria porque materiais devolvidos, avariados ou bloqueados pela qualidade
+        invadiam endereços da área vendável.
+      </p>
+
+      <div class="caixa-info">
+        Dados levantados:<br>
+        - Volume médio simultâneo em quarentena: 24 posições-palete<br>
+        - Área segura por posição-palete com afastamentos: 1,8 m2
+      </div>
+
+      <h4 class="fw-bold mt-4">Cálculo da área necessária</h4>
+      <div class="formula mb-2">Área necessária = 24 x 1,8 = 43,2 m2</div>
+      <div class="formula mb-3">Déficit atual = 43,2 - 30 = 13,2 m2</div>
+
+      <div class="caixa-alerta">
+        <strong>Interpretação parcial:</strong> a quarentena existente estava subdimensionada.
+        Isso explica por que itens bloqueados apareciam em corredores ou ocupavam endereços que deveriam estar disponíveis para venda.
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Etapa 5 - Medir o impacto do leiaute atual no deslocamento</h2>
+      <p>
+        Para entender o custo oculto do leiaute, a equipe calculou a distância média por pick em cada classe.
+      </p>
+
+      <div class="caixa-info">
+        Distâncias médias atuais:<br>
+        - Classe A: 30 m por pick<br>
+        - Classe B: 44 m por pick<br>
+        - Classe C: 61 m por pick
+      </div>
+
+      <h4 class="fw-bold mt-4">Cálculo da distância mensal percorrida no cenário atual</h4>
+      <div class="formula mb-2">Classe A = 15.400 x 30 = 462.000 m</div>
+      <div class="formula mb-2">Classe B = 4.840 x 44 = 212.960 m</div>
+      <div class="formula mb-2">Classe C = 1.760 x 61 = 107.360 m</div>
+      <div class="formula mb-3">Total atual = 462.000 + 212.960 + 107.360 = 782.320 m/mês</div>
+
+      <div class="caixa-alerta">
+        <strong>Leitura técnica:</strong> a maior parte da distância está concentrada justamente nos itens A,
+        que deveriam estar nas localizações mais curtas e acessíveis.
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Diagnóstico consolidado</h2>
+      <p>
+        Ao reunir todos os levantamentos, a equipe chegou a quatro causas principais:
+      </p>
+      <div class="caixa-info">
+        <strong>1.</strong> Itens de maior giro estavam longe da expedição e dispersos em corredores diferentes.<br>
+        <strong>2.</strong> O padrão de endereçamento não era único, o que favorecia erro de leitura e localização.<br>
+        <strong>3.</strong> A área de picking operava acima do nível seguro de ocupação.<br>
+        <strong>4.</strong> A quarentena pequena demais contaminava o estoque disponível.
+      </div>
+      <p class="mt-3 mb-0">
+        Com isso, a solução precisaria atuar ao mesmo tempo em <strong>localização</strong>, <strong>endereçamento</strong>,
+        <strong>instalações</strong> e <strong>leiaute</strong>.
+      </p>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Construção da solução - parte 1: novo zoneamento</h2>
+      <p>
+        A equipe decidiu redistribuir as áreas sem ampliar o galpão, aproveitando melhor a metragem já existente.
+      </p>
+
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <thead>
+            <tr>
+              <th>Zona</th>
+              <th>Antes</th>
+              <th>Depois</th>
+              <th>Justificativa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Recebimento</td>
+              <td>90 m2</td>
+              <td>90 m2</td>
+              <td>Sem necessidade de ajuste</td>
+            </tr>
+            <tr>
+              <td>Expedição</td>
+              <td>110 m2</td>
+              <td>110 m2</td>
+              <td>Área adequada ao fluxo</td>
+            </tr>
+            <tr>
+              <td>Picking</td>
+              <td>120 m2</td>
+              <td>135 m2</td>
+              <td>Ganho de 15 m2 para reduzir saturação e cruzamentos</td>
+            </tr>
+            <tr>
+              <td>Reserva</td>
+              <td>360 m2</td>
+              <td>330 m2</td>
+              <td>Perde área, mas continua suficiente</td>
+            </tr>
+            <tr>
+              <td>Quarentena</td>
+              <td>30 m2</td>
+              <td>45 m2</td>
+              <td>Passa a atender a necessidade calculada</td>
+            </tr>
+            <tr>
+              <td>Circulação e apoio</td>
+              <td>130 m2</td>
+              <td>130 m2</td>
+              <td>Área preservada por segurança</td>
+            </tr>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td><strong>840 m2</strong></td>
+              <td><strong>840 m2</strong></td>
+              <td><strong>Reorganização interna, sem ampliação física</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="caixa-ok">
+        <strong>Ponto central da solução:</strong> a empresa não precisava de um galpão maior.
+        Ela precisava distribuir melhor o galpão que já possuía.
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Construção da solução - parte 2: validar se a reserva suporta perder área</h2>
+      <p>
+        Antes de retirar 30 m2 da reserva, a equipe precisou confirmar que isso não criaria um novo problema.
+      </p>
+
+      <div class="caixa-info">
+        Dados da reserva atual:<br>
+        - Capacidade atual: 420 posições-palete<br>
+        - Ocupação média atual: 298 posições-palete
+      </div>
+
+      <h4 class="fw-bold mt-4">Cálculo da ocupação atual da reserva</h4>
+      <div class="formula mb-3">Ocupação atual = 298 / 420 x 100 = 70,95%</div>
+
+      <h4 class="fw-bold">Estimativa da nova capacidade após redução de área</h4>
+      <div class="formula mb-2">Nova capacidade = 420 x (330 / 360) = 385 posições-palete</div>
+      <div class="formula mb-3">Nova ocupação = 298 / 385 x 100 = 77,40%</div>
+
+      <div class="caixa-ok">
+        <strong>Interpretação parcial:</strong> mesmo perdendo área, a reserva continua com folga operacional.
+        Isso torna tecnicamente segura a transferência de 30 m2 para picking e quarentena.
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Construção da solução - parte 3: padronizar o endereçamento</h2>
+      <p>
+        O armazém tinha ruas nomeadas por letras em alguns setores, por números em outros e apelidos informais em alguns corredores.
+        Isso criava ambiguidades e erros de leitura.
+      </p>
+
+      <div class="caixa-info">
+        Novo padrão proposto:<br>
+        <strong>Zona-Rua-Módulo-Nível-Posição</strong><br><br>
+        Exemplos:<br>
+        - ZP-02-04-01-02 = Zona de Picking, Rua 02, Módulo 04, Nível 01, Posição 02<br>
+        - ZR-07-03-04-01 = Zona de Reserva, Rua 07, Módulo 03, Nível 04, Posição 01<br>
+        - ZQ-01-01-00-03 = Zona de Quarentena, Rua 01, Módulo 01, Solo, Posição 03
+      </div>
+
+      <div class="bloco-etapa mt-4">
+        <h5 class="fw-bold">Regras adotadas</h5>
+        <p class="mb-0">
+          Um endereço só pode existir uma vez, todo endereço precisa aparecer igual na etiqueta, no coletor e no mapa físico,
+          e endereços de quarentena não podem ser liberados para separação de pedidos.
+        </p>
+      </div>
+
+      <div class="caixa-alerta">
+        <strong>Ponto crítico:</strong> padronizar o endereço sem treinar a equipe gera apenas um novo formato de erro.
+        Por isso, a implantação deve incluir mapa visual, coleta guiada e auditoria de leitura.
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Construção da solução - parte 4: escolher as instalações certas</h2>
+      <p>
+        Nem todos os produtos devem ocupar a mesma estrutura. A solução considerou o comportamento de cada grupo.
+      </p>
+
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <thead>
+            <tr>
+              <th>Grupo</th>
+              <th>Estrutura proposta</th>
+              <th>Motivo técnico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Itens A fracionados</td>
+              <td>Flow rack / estante dinâmica</td>
+              <td>Reposição curta e maior velocidade de picking</td>
+            </tr>
+            <tr>
+              <td>Itens B fracionados</td>
+              <td>Estante convencional</td>
+              <td>Boa acessibilidade sem custo excessivo</td>
+            </tr>
+            <tr>
+              <td>Reserva de pallets</td>
+              <td>Porta-pallet</td>
+              <td>Maior verticalização e controle por endereço</td>
+            </tr>
+            <tr>
+              <td>Itens bloqueados</td>
+              <td>Área segregada de quarentena</td>
+              <td>Evita mistura com estoque disponível</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="mb-2">A equipe também calculou a necessidade mínima de posições ativas de picking:</p>
+      <div class="formula mb-2">Necessidade de picking para itens A = 98 posições</div>
+      <div class="formula mb-2">Necessidade de picking para itens B = 54 posições</div>
+      <div class="formula mb-3">Necessidade total = 98 + 54 = 152 posições</div>
+
+      <p class="mb-2">Com a reorganização da estrutura, a zona de picking passou a comportar 192 posições.</p>
+      <div class="formula mb-3">Nova ocupação prevista = 152 / 192 x 100 = 79,17%</div>
+
+      <div class="caixa-ok">
+        <strong>Interpretação parcial:</strong> a área de picking sai da faixa crítica de 94,05% e passa a operar em nível seguro.
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Construção da solução - parte 5: reprojetar o leiaute para encurtar rotas</h2>
+      <p>
+        Com as zonas definidas e os endereços padronizados, o time simulou um novo posicionamento:
+        itens A mais próximos da expedição, itens B em zona intermediária e itens C concentrados na reserva.
+      </p>
+
+      <div class="caixa-info">
+        Distâncias médias projetadas após o reprojeto:<br>
+        - Classe A: 17 m por pick<br>
+        - Classe B: 32 m por pick<br>
+        - Classe C: 58 m por pick
+      </div>
+
+      <h4 class="fw-bold mt-4">Cálculo da nova distância mensal</h4>
+      <div class="formula mb-2">Classe A = 15.400 x 17 = 261.800 m</div>
+      <div class="formula mb-2">Classe B = 4.840 x 32 = 154.880 m</div>
+      <div class="formula mb-2">Classe C = 1.760 x 58 = 102.080 m</div>
+      <div class="formula mb-3">Total projetado = 261.800 + 154.880 + 102.080 = 518.760 m/mês</div>
+
+      <h4 class="fw-bold">Comparação entre antes e depois</h4>
+      <div class="formula mb-2">Redução absoluta = 782.320 - 518.760 = 263.560 m/mês</div>
+      <div class="formula mb-2">Redução percentual = 263.560 / 782.320 x 100 = 33,69%</div>
+      <div class="formula mb-2">Tempo economizado a 82 m/min = 263.560 / 82 = 3.214,15 min/mês</div>
+      <div class="formula mb-3">Tempo economizado em horas = 3.214,15 / 60 = 53,57 h/mês</div>
+
+      <div class="caixa-ok">
+        <strong>Leitura técnica:</strong> o leiaute novo reduz mais de um terço do deslocamento mensal
+        e libera mais de 53 horas por mês para atividade produtiva.
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Construção da solução - parte 6: projetar o efeito sobre erros de separação</h2>
+      <p>
+        A equipe não pode prometer erro zero, mas pode estimar o ganho com base em padronização, segregação e treinamento.
+      </p>
+
+      <div class="caixa-info">
+        Cenário atual:<br>
+        - 34 erros por mês em 22.000 picks<br><br>
+        Meta após implantação:<br>
+        - 12 erros por mês em 22.000 picks
+      </div>
+
+      <h4 class="fw-bold mt-4">Cálculo da taxa atual e da taxa meta</h4>
+      <div class="formula mb-2">Taxa atual = 34 / 22.000 x 100 = 0,1545%</div>
+      <div class="formula mb-2">Taxa meta = 12 / 22.000 x 100 = 0,0545%</div>
+      <div class="formula mb-3">Redução esperada de erros = (34 - 12) / 34 x 100 = 64,71%</div>
+
+      <div class="caixa-ok">
+        <strong>Interpretação parcial:</strong> parte importante do ganho esperado não vem apenas do deslocamento menor,
+        mas da clareza do endereço e da separação correta entre estoque disponível e bloqueado.
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Solução consolidada</h2>
+      <div class="caixa-info">
+        <strong>Resumo da construção da solução:</strong><br>
+        - redistribuir o espaço interno sem ampliar o galpão<br>
+        - ampliar picking de 120 m2 para 135 m2<br>
+        - ampliar quarentena de 30 m2 para 45 m2<br>
+        - reduzir reserva de 360 m2 para 330 m2 sem perder segurança operacional<br>
+        - posicionar itens A nas localizações mais curtas<br>
+        - implantar endereçamento padronizado por zona, rua, módulo, nível e posição<br>
+        - separar fisicamente estoque vendável, reserva e bloqueado<br>
+        - adotar estruturas coerentes com o comportamento de cada item
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Interpretação final do estudo</h2>
+      <p>
+        O estudo mostrou que a empresa não sofria de falta absoluta de espaço.
+        O problema real era a organização inadequada do estoque dentro do espaço disponível.
+      </p>
+      <p>
+        Quando a equipe mediu giro, ocupação, área de quarentena, reserva e distâncias percorridas,
+        ficou claro que a operação precisava de uma reorganização sistêmica e não de uma solução isolada.
+      </p>
+      <div class="caixa-ok">
+        <strong>Conclusão:</strong>
+        a combinação entre novo zoneamento, endereçamento padronizado, instalações adequadas e leiaute orientado ao giro
+        reduz a ocupação crítica do picking, cria quarentena suficiente, encurta deslocamentos em 33,69%,
+        libera 53,57 horas por mês e cria base para reduzir erros em 64,71%.
+      </div>
+      <p class="mt-3 mb-0">
+        Em outras palavras: o levantamento detalhado do problema levou a uma solução tecnicamente coerente,
+        mensurável e sustentável.
+      </p>
+    </section>
+
+    <section class="card-aula p-4">
+      <h2 class="fw-bold mb-3">Pontos críticos para sustentar a melhoria</h2>
+      <ul class="mb-0">
+        <li>Revisar a curva ABC com periodicidade definida, porque o giro muda ao longo do tempo.</li>
+        <li>Auditar etiquetas e endereços no sistema para evitar divergência entre mapa físico e cadastro.</li>
+        <li>Monitorar a ocupação do picking para não voltar a operar acima de 85%.</li>
+        <li>Manter a quarentena segregada e bloqueada sistemicamente.</li>
+        <li>Treinar continuamente a equipe em leitura de endereço e fluxo correto de reposição.</li>
+      </ul>
+    </section>
+
+  </div>
+</body>
+</html>

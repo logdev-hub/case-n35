@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desafio Aplicado - Reorganizacao do Estoque</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body{
+      background: linear-gradient(180deg,#f5f9ff 0%, #eef5fb 100%);
+      font-family: Arial, Helvetica, sans-serif;
+      color:#1f2d3d;
+    }
+    .hero{
+      background: linear-gradient(135deg,#0d6efd,#4dabf7);
+      color:#fff;
+      border-radius:24px;
+      padding:32px;
+      box-shadow:0 12px 30px rgba(13,110,253,.18);
+    }
+    .card-aula{
+      background:#fff;
+      border:none;
+      border-radius:22px;
+      box-shadow:0 8px 24px rgba(20,40,80,.08);
+    }
+    .badge-aula{
+      display:inline-block;
+      background:#e8f1ff;
+      color:#0d4ea6;
+      padding:7px 14px;
+      border-radius:999px;
+      font-weight:700;
+      margin:4px 6px 0 0;
+      font-size:.9rem;
+    }
+    .caixa-info{
+      background:#eef6ff;
+      border-left:6px solid #0d6efd;
+      border-radius:14px;
+      padding:14px;
+    }
+    .caixa-alerta{
+      background:#fff8e6;
+      border-left:6px solid #ffc107;
+      border-radius:14px;
+      padding:14px;
+    }
+    .exercicio{
+      background:#fbfdff;
+      border:1px solid #dbe9ff;
+      border-radius:18px;
+      padding:18px;
+      margin-bottom:16px;
+    }
+    h1,h2,h3,h4{
+      color:#133b75;
+    }
+    .table thead th{
+      background:#dcecff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-4 py-lg-5">
+
+    <section class="hero mb-4">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+        <div>
+          <h1 class="display-6 fw-bold mb-3">Desafio aplicado - reorganização do estoque</h1>
+          <p class="lead mb-2">
+            Exercício completo inspirado no estudo de caso 007, com as mesmas variáveis de análise, mas em novo contexto e com outros valores.
+          </p>
+          <div>
+            <span class="badge-aula">Estudo de caso</span>
+            <span class="badge-aula">Mesmo raciocínio</span>
+            <span class="badge-aula">Novos valores</span>
+            <span class="badge-aula">Gabarito separado</span>
+          </div>
+        </div>
+        <div class="bg-white text-primary rounded-4 p-3 p-lg-4 shadow-sm text-center">
+          <div class="fw-bold fs-5">Missão</div>
+          <div>Levantar</div>
+          <div>calcular</div>
+          <div>diagnosticar</div>
+          <div>propor a solução</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Orientacao inicial</h2>
+      <p>
+        Este exercicio deve ser resolvido com base no mesmo raciocinio apresentado no estudo de caso-base em
+        <a href="index.html"><strong>Início</strong></a>.
+      </p>
+      <div class="caixa-info">
+        <strong>O que deve ser feito:</strong><br>
+        - ler o contexto e os dados do levantamento inicial;<br>
+        - calcular a curva ABC, a ocupacao do picking e a necessidade da quarentena;<br>
+        - analisar se o problema principal e falta de espaco ou ma distribuicao do espaco;<br>
+        - validar a proposta de reorganizacao da reserva e do picking;<br>
+        - medir o ganho esperado no leiaute e a reducao de erros;<br>
+        - escrever uma conclusao tecnica final justificando se a proposta e viavel.
+      </div>
+      <p class="mt-3 mb-0">
+        Use os dados do enunciado, mostre os calculos e interprete cada resultado antes de passar para a etapa seguinte.
+      </p>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Enunciado</h2>
+      <p>
+        A empresa <strong>VitaLog Cosméticos e Bem-Estar</strong> opera um centro de distribuição com produtos de higiene pessoal,
+        dermocosméticos e suplementos. Nos últimos meses, a operação passou a registrar aumento de atrasos na separação,
+        retrabalho de reposição, erro de leitura de endereços e uso indevido da área de quarentena.
+      </p>
+      <p>
+        A gerência decidiu realizar um novo estudo para responder se o problema está na falta de espaço,
+        na localização dos itens, no endereçamento, nas instalações ou no leiaute.
+      </p>
+      <div class="caixa-alerta">
+        <strong>Seu papel:</strong> analisar os dados do caso, realizar os cálculos e interpretar os resultados para indicar
+        se a reorganização proposta é tecnicamente viável.
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Levantamento inicial</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <thead>
+            <tr>
+              <th>Indicador levantado</th>
+              <th>Valor encontrado</th>
+              <th>Observação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SKUs ativos</td>
+              <td>1.120</td>
+              <td>Mix alto para operação com picking manual e fracionado</td>
+            </tr>
+            <tr>
+              <td>Picks por mês</td>
+              <td>24.500</td>
+              <td>Volume que exige revisão periódica do slotting</td>
+            </tr>
+            <tr>
+              <td>Erros de separação por mês</td>
+              <td>41</td>
+              <td>Acima do padrão esperado pela operação</td>
+            </tr>
+            <tr>
+              <td>Posições de picking disponíveis</td>
+              <td>180</td>
+              <td>Zona próxima do limite</td>
+            </tr>
+            <tr>
+              <td>Posições de picking ocupadas</td>
+              <td>171</td>
+              <td>Há pouco espaço para reposição e sazonalidade</td>
+            </tr>
+            <tr>
+              <td>Área de quarentena existente</td>
+              <td>28 m2</td>
+              <td>Recebe devoluções, bloqueios e materiais avariados</td>
+            </tr>
+            <tr>
+              <td>Reserva atual</td>
+              <td>390 m2</td>
+              <td>Ampla, mas com densidade baixa</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Dados complementares do caso</h2>
+
+      <h4 class="fw-bold">1) Curva ABC de picks</h4>
+      <div class="caixa-info mb-3">
+        - Classe A: 16.905 picks/mês<br>
+        - Classe B: 5.390 picks/mês<br>
+        - Classe C: 2.205 picks/mês<br>
+        - Total: 24.500 picks/mês
+      </div>
+
+      <h4 class="fw-bold">2) Distribuição atual das áreas</h4>
+      <div class="table-responsive mb-3">
+        <table class="table table-bordered align-middle">
+          <thead>
+            <tr>
+              <th>Zona atual</th>
+              <th>Área</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Recebimento</td>
+              <td>100 m2</td>
+            </tr>
+            <tr>
+              <td>Expedição</td>
+              <td>120 m2</td>
+            </tr>
+            <tr>
+              <td>Picking</td>
+              <td>130 m2</td>
+            </tr>
+            <tr>
+              <td>Reserva</td>
+              <td>390 m2</td>
+            </tr>
+            <tr>
+              <td>Quarentena</td>
+              <td>28 m2</td>
+            </tr>
+            <tr>
+              <td>Circulação e apoio</td>
+              <td>142 m2</td>
+            </tr>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td><strong>910 m2</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 class="fw-bold">3) Dados para dimensionar a quarentena</h4>
+      <div class="caixa-info mb-3">
+        - Volume médio simultâneo em quarentena: 26 posições-palete<br>
+        - Área segura por posição-palete com afastamentos: 1,7 m2
+      </div>
+
+      <h4 class="fw-bold">4) Distâncias médias atuais por classe</h4>
+      <div class="caixa-info mb-3">
+        - Classe A: 32 m por pick<br>
+        - Classe B: 47 m por pick<br>
+        - Classe C: 66 m por pick
+      </div>
+
+      <h4 class="fw-bold">5) Cenário proposto de reorganização</h4>
+      <div class="table-responsive mb-3">
+        <table class="table table-bordered align-middle">
+          <thead>
+            <tr>
+              <th>Zona</th>
+              <th>Área atual</th>
+              <th>Área proposta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Recebimento</td>
+              <td>100 m2</td>
+              <td>100 m2</td>
+            </tr>
+            <tr>
+              <td>Expedição</td>
+              <td>120 m2</td>
+              <td>120 m2</td>
+            </tr>
+            <tr>
+              <td>Picking</td>
+              <td>130 m2</td>
+              <td>150 m2</td>
+            </tr>
+            <tr>
+              <td>Reserva</td>
+              <td>390 m2</td>
+              <td>352 m2</td>
+            </tr>
+            <tr>
+              <td>Quarentena</td>
+              <td>28 m2</td>
+              <td>46 m2</td>
+            </tr>
+            <tr>
+              <td>Circulação e apoio</td>
+              <td>142 m2</td>
+              <td>142 m2</td>
+            </tr>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td><strong>910 m2</strong></td>
+              <td><strong>910 m2</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 class="fw-bold">6) Dados de capacidade para validar a proposta</h4>
+      <div class="caixa-info mb-3">
+        - Capacidade atual da reserva: 456 posições-palete<br>
+        - Ocupação média atual da reserva: 318 posições-palete<br>
+        - Necessidade mínima de picking para itens A: 102 posições<br>
+        - Necessidade mínima de picking para itens B: 58 posições<br>
+        - Nova capacidade de picking após reorganização: 205 posições
+      </div>
+
+      <h4 class="fw-bold">7) Distâncias médias projetadas após o reprojeto</h4>
+      <div class="caixa-info mb-3">
+        - Classe A: 18 m por pick<br>
+        - Classe B: 35 m por pick<br>
+        - Classe C: 60 m por pick
+      </div>
+
+      <h4 class="fw-bold">8) Meta de erros após a implantação</h4>
+      <div class="caixa-info">
+        - Cenário atual: 41 erros por mês<br>
+        - Meta após implantação: 15 erros por mês<br>
+        - Total de picks permanece em 24.500/mês
+      </div>
+    </section>
+
+    <section class="card-aula p-4">
+      <h2 class="fw-bold mb-3">O que se pede</h2>
+
+      <div class="exercicio">
+        <h5 class="fw-bold">1) Curva ABC</h5>
+        <p class="mb-0">
+          Calcule a participação percentual das classes A, B e C no total de picks do mês.
+        </p>
+      </div>
+
+      <div class="exercicio">
+        <h5 class="fw-bold">2) Ocupação do picking</h5>
+        <p class="mb-0">
+          Calcule a taxa de ocupação atual da área de picking e interprete se a faixa é segura ou crítica.
+        </p>
+      </div>
+
+      <div class="exercicio">
+        <h5 class="fw-bold">3) Uso do espaço</h5>
+        <p class="mb-0">
+          Com base na tabela de áreas, indique se o problema principal parece ser falta total de espaço ou má distribuição do espaço existente.
+        </p>
+      </div>
+
+      <div class="exercicio">
+        <h5 class="fw-bold">4) Dimensionamento da quarentena</h5>
+        <p class="mb-0">
+          Calcule a área necessária para a quarentena e o déficit da área atual.
+        </p>
+      </div>
+
+      <div class="exercicio">
+        <h5 class="fw-bold">5) Distância mensal no cenário atual</h5>
+        <p class="mb-0">
+          Calcule a distância mensal total percorrida no cenário atual, considerando as três classes.
+        </p>
+      </div>
+
+      <div class="exercicio">
+        <h5 class="fw-bold">6) Validação da proposta de reorganização</h5>
+        <p class="mb-0">
+          Calcule a nova ocupação da reserva após a redução de área e a nova ocupação prevista do picking após a reorganização.
+        </p>
+      </div>
+
+      <div class="exercicio">
+        <h5 class="fw-bold">7) Ganho de leiaute</h5>
+        <p class="mb-0">
+          Calcule a nova distância mensal projetada, a redução absoluta, a redução percentual e o tempo economizado por mês,
+          considerando velocidade média de 84 m/min.
+        </p>
+      </div>
+
+      <div class="exercicio mb-0">
+        <h5 class="fw-bold">8) Efeito esperado sobre os erros</h5>
+        <p class="mb-0">
+          Calcule a taxa atual de erros, a taxa meta e a redução percentual esperada. Ao final, redija uma interpretação conclusiva
+          sobre a viabilidade técnica da solução proposta.
+        </p>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
